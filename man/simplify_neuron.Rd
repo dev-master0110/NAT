@@ -40,14 +40,16 @@ library(catmaid)
 dl1=read.neuron.catmaid(catmaid_skids('annotation:DL1')[1])
 dl1.simp=simplify_neuron(dl1)
 dl1.simp4=simplify_neuron(dl1, n=4)
-plot(dl1, col='green', WithNodes = FALSE)
-plot(dl1.simp4, col='blue', add = TRUE)
-plot(dl1.simp, col='red', add = TRUE)
+nclear3d()
+plot3d(dl1, col='green', alpha = 0.5, WithNodes = FALSE)
+plot3d(dl1.simp4, col='blue', alpha = 0.5, add = TRUE)
+plot3d(dl1.simp, col='red', alpha = 0.5, add = TRUE)
 
 # calculate the inverse as well
 dl1.simp4.inv=simplify_neuron(dl1, n=4, invert=TRUE)
-plot(dl1.simp4, col='blue')
-plot(dl1.simp4.inv, col='red', add = TRUE)
+nclear3d()
+plot3d(dl1.simp4, col='blue',alpha = 0.5)
+plot3d(dl1.simp4.inv, col='red', alpha = 0.5, add = TRUE)
 }
 }
 \seealso{

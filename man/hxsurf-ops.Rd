@@ -2,23 +2,22 @@
 % Please edit documentation in R/hxsurf.R
 \name{c.hxsurf}
 \alias{c.hxsurf}
-\title{Concatenate two HyperSurface objects}
+\title{Concatenate HyperSurface objects}
 \usage{
-\method{c}{hxsurf}(x, y)
+\method{c}{hxsurf}(...)
 }
 \arguments{
-\item{x}{hxsurf}
-
-\item{y}{another hxsurf}
+\item{...}{multiple hxsurf objects}
 }
 \value{
 new hxsurf
 }
 \description{
-Concatenate two HyperSurface objects
+Concatenate HyperSurface objects
 }
 \examples{
 h1 = as.hxsurf(icosahedron3d(), 'a')
-h2 = as.hxsurf(tetrahedron3d(), 'b')
-h3=c(h1, h2)
+h2 = as.hxsurf(tetrahedron3d()+1, 'b')
+h3 = as.hxsurf(icosahedron3d()+3, 'c')
+hc = c(h1, h2, h3)
 }
